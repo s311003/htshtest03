@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電子商務科 | 國立南投高級中學 National Nantou Senior High School</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f2557',
+                            950: '#091636',
+                        },
+                        gold: {
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定義滾動條與微調動畫 */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-800 selection:text-white">
+
+    <!-- 頂部校務快速連結列 -->
+    <div class="bg-navy-950 text-slate-300 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <a href="#main-content" class="hover:text-white transition focus:outline-none focus:underline">跳到主要內容</a>
+                <span class="text-slate-600">|</span>
+                <a href="https://www.ntsh.ntct.edu.tw/" target="_blank" rel="noopener" class="hover:text-white transition flex items-center gap-1">
+                    <i class="fa-solid fa-school text-amber-400"></i> 國立南投高級中學首頁
+                </a>
+                <span class="hidden sm:inline text-slate-600">|</span>
+                <span class="hidden sm:inline text-slate-400">教育部技術型高中商業與管理群</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="#" onclick="showToast('已開啟電商科 Facebook 粉絲專頁連結模擬')" class="hover:text-blue-400 transition" title="電商科 FB"><i class="fa-brands fa-facebook"></i> <span class="hidden md:inline">FB專頁</span></a>
+                <a href="#" onclick="showToast('已開啟電商科 Instagram 連結模擬')" class="hover:text-pink-400 transition" title="電商科 IG"><i class="fa-brands fa-instagram"></i> <span class="hidden md:inline">IG</span></a>
+                <a href="#" onclick="showToast('已開啟電商科 Threads 連結模擬')" class="hover:text-white transition" title="電商科 Threads"><i class="fa-brands fa-threads"></i> <span class="hidden md:inline">Threads</span></a>
+                <span class="text-slate-600">|</span>
+                <button onclick="openLoginModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1 rounded text-xs transition flex items-center gap-1">
+                    <i class="fa-solid fa-user-lock text-amber-400"></i> 教師/管理員登入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主導覽列 (Sticky Header) -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 校徽與科系名稱 -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy-900 to-blue-700 flex items-center justify-center text-white shadow-md shrink-0">
+                        <i class="fa-solid fa-laptop-code text-2xl text-amber-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-semibold tracking-wider text-blue-800 uppercase">National Nantou Senior High School</div>
+                        <h1 class="text-xl sm:text-2xl font-black text-navy-900 tracking-tight flex items-center gap-2">
+                            國立南投高中 <span class="text-amber-600 font-bold">| 電子商務科</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- 桌面版導覽選單 -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <!-- 下拉選單：學科簡介 -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition flex items-center gap-1.5">
+                            學科簡介 <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#about" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">科史沿革與特色</a>
+                            <a href="#about" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">教育目標與核心能力</a>
+                            <a href="#curriculum" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">課程綱要與課程地圖</a>
+                            <a href="#curriculum" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">教學實習進度表</a>
+                        </div>
+                    </div>
+
+                    <a href="#faculty" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition">師資陣容</a>
+                    
+                    <!-- 下拉選單：設備與空間 -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition flex items-center gap-1.5">
+                            專業教室 <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#facilities" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">專業電腦與電商教室</a>
+                            <a href="#facilities" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">數位化教室課表</a>
+                            <a href="#facilities" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">門市服務實習教室</a>
+                            <a href="#facilities" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">教室管理辦法</a>
+                        </div>
+                    </div>
+
+                    <a href="#honors" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition">升學與榮譽榜</a>
+                    
+                    <!-- 下拉選單：學習資源與成果 -->
+                    <div class="relative group">
+                        <button class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition flex items-center gap-1.5">
+                            教學與專題 <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="absolute right-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-slate-100 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#resources" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">教師教學平台</a>
+                            <a href="#resources" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">電商虛擬商城實作</a>
+                            <a href="#resources" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">學生微電影與專題作品</a>
+                            <a href="#resources" class="block px-4 py-2 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-800">產學攜手與優質化計畫</a>
+                        </div>
+                    </div>
+
+                    <a href="#announcements" class="ml-2 px-4 py-2 rounded-lg text-sm font-bold bg-navy-900 text-white hover:bg-blue-800 transition shadow-sm">
+                        最新公告
+                    </a>
+                </nav>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-800 hover:bg-blue-50">學科簡介與課程地圖</a>
+            <a href="#faculty" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-800 hover:bg-blue-50">師資介紹</a>
+            <a href="#facilities" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-800 hover:bg-blue-50">專業教室與課表</a>
+            <a href="#honors" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-800 hover:bg-blue-50">升學榜單與榮譽榜</a>
+            <a href="#resources" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-800 hover:bg-blue-50">教學資源與專題成果</a>
+            <a href="#announcements" class="block px-3 py-2.5 rounded-lg text-base font-bold text-white bg-navy-900 mt-2 text-center">查看最新公告</a>
+        </div>
+    </header>
+
+    <!-- 榮譽快訊跑馬燈 (Ticker) -->
+    <div class="bg-amber-50 border-b border-amber-200/80 text-amber-950 py-2.5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
+            <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-md shrink-0 flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-bullhorn"></i> 狂賀捷報
+            </span>
+            <div class="overflow-hidden relative flex-1">
+                <div id="marquee-track" class="animate-marquee text-sm font-medium space-x-12">
+                    <span>🏆 狂賀！電商三陳俞愷、廖宜翔分別榮獲全國商科技藝競賽「程式設計（全國第2名）」、「文書處理（全國第5名）」金手獎！</span>
+                    <span>🎓 升學捷報！陳佳婕同學繁星推薦錄取「國立臺灣科技大學企業管理系」！</span>
+                    <span>📜 賀！電商三張芸榛同學通過115年度會計專業認證合格，榮獲「銀色證書」！</span>
+                    <span>🌟 狂賀！電商三陳俞愷同學榮獲「115年南投縣優秀青年表揚」肯定！</span>
+                    <!-- 重複內容以實現無縫輪播 -->
+                    <span>🏆 狂賀！電商三陳俞愷、廖宜翔分別榮獲全國商科技藝競賽「程式設計（全國第2名）」、「文書處理（全國第5名）」金手獎！</span>
+                    <span>🎓 升學捷報！陳佳婕同學繁星推薦錄取「國立臺灣科技大學企業管理系」！</span>
+                </div>
+            </div>
+            <button id="toggle-marquee" class="text-xs text-amber-800 hover:text-amber-950 bg-amber-200/60 hover:bg-amber-200 px-2.5 py-1 rounded transition shrink-0" title="暫停/播放跑馬燈">
+                <i class="fa-solid fa-pause"></i> 暫停
+            </button>
+        </div>
+    </div>
+
+    <!-- 主視覺橫幅 (Academic Hero Section) -->
+    <section id="main-content" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-blue-900 text-white py-16 lg:py-24 overflow-hidden">
+        <!-- 背景裝飾幾何網格 -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- 左側科系核心介紹 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-800/60 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        數位商務 × 程式設計 × 創意行銷
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                        培育新世代跨域數位商管與<span class="text-amber-400">電子商務實戰人才</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        國立南投高中電子商務科結合商業經營管理、資訊科技應用與新媒體行銷，透過產學攜手合作、證照輔導與全國技藝競賽培訓，協助學生接軌國立科技大學與數位產業趨勢。
+                    </p>
+                    
+                    <!-- 核心指標數據 -->
+                    <div class="grid grid-cols-3 gap-4 pt-2 max-w-xl">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400">全國第2</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">商科技藝競賽金手獎</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                            <div class="text-2xl sm:text-3xl font-black text-white">雙軌並進</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">國立科大升學與專業證照</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-4">
+                            <div class="text-2xl sm:text-3xl font-black text-emerald-400">VR / AI</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">新興科技融入實務教學</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#announcements" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm sm:text-base transition shadow-lg shadow-amber-500/20 flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper"></i> 最新科務與榮譽公告
+                        </a>
+                        <a href="#curriculum" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project"></i> 探索課程地圖
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側招生宣傳影片卡片 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 shadow-2xl">
+                        <div class="relative rounded-xl overflow-hidden aspect-video bg-slate-800 group cursor-pointer" onclick="openVideoModal()">
+                            <img src="https://placehold.co/800x450/0f2557/fbbf24?text=115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%8D%97%E6%8A%95%E9%AB%98%E4%B8%AD%E9%9B%BB%E5%95%86%E7%A7%91%E6%8B%9B%E7%94%9F%E5%AE%A3%E5%82%B3" alt="115南投高中電商科招生宣傳" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-navy-950/40 group-hover:bg-navy-950/20 transition flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-amber-500 text-navy-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play text-2xl ml-1"></i>
+                                </div>
+                            </div>
+                            <span class="absolute bottom-3 left-3 bg-black/75 text-white text-xs px-2.5 py-1 rounded-md font-medium">
+                                <i class="fa-solid fa-video text-amber-400 mr-1"></i> 115南投高中電商科招生宣傳片
+                            </span>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 px-1">
+                            <span><i class="fa-solid fa-graduation-cap text-amber-400 mr-1"></i> 歡迎國中應屆畢業生報考</span>
+                            <button onclick="openVideoModal()" class="text-amber-400 hover:underline font-semibold">點擊觀看介紹 &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要雙欄內容區：左側公告欄與科務介紹 / 右側行事曆與資源導覽 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 左側主內容區 (佔 8 欄) -->
+            <div class="lg:col-span-8 space-y-12">
+                
+                <!-- 消息公佈欄 (互動篩選與搜尋) -->
+                <section id="announcements" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-bullhorn text-amber-400 text-lg"></i>
+                            <h3 class="text-lg font-bold tracking-wide">消息公佈欄 & 榮譽捷報</h3>
+                        </div>
+                        <span class="text-xs bg-blue-800 text-blue-100 px-3 py-1 rounded-full">即時更新科務動態</span>
+                    </div>
+
+                    <!-- 篩選與搜尋工具列 -->
+                    <div class="p-5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">發佈單位</label>
+                            <select id="filter-unit" class="w-full rounded-lg border-slate-300 text-sm py-2 px-3 bg-white border focus:ring-2 focus:ring-blue-800 focus:outline-none">
+                                <option value="ALL">全部單位</option>
+                                <option value="電子商務科">電子商務科</option>
+                                <option value="實習處">實習處</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">公告類別</label>
+                            <select id="filter-category" class="w-full rounded-lg border-slate-300 text-sm py-2 px-3 bg-white border focus:ring-2 focus:ring-blue-800 focus:outline-none">
+                                <option value="ALL">全部類別</option>
+                                <option value="榮譽榜">榮譽榜 / 競賽</option>
+                                <option value="升學捷報">升學捷報</option>
+                                <option value="檢定證照">檢定證照</option>
+                                <option value="媒體專訪">媒體專訪</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-6">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">關鍵字搜尋</label>
+                            <div class="relative">
+                                <input type="text" id="search-input" placeholder="搜尋標題、獲獎同學或指導老師..." class="w-full rounded-lg border-slate-300 text-sm py-2 pl-9 pr-3 bg-white border focus:ring-2 focus:ring-blue-800 focus:outline-none">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 公告列表容器 -->
+                    <div id="announcement-list" class="divide-y divide-slate-100">
+                        <!-- 由 JavaScript 動態渲染 -->
+                    </div>
+
+                    <!-- 分頁與統計資訊 -->
+                    <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
+                        <div id="announcement-count">顯示 9 筆最新公告</div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="showToast('目前已在第一頁')" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700">第一頁</button>
+                            <button class="px-2.5 py-1 rounded bg-navy-900 text-white font-bold">1</button>
+                            <button onclick="showToast('已載入所有近期歷史公告')" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700">下一頁</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 學科簡介與教學目標 -->
+                <section id="about" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex flex-wrap justify-between items-end gap-2">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Department Overview</span>
+                            <h3 class="text-2xl font-black text-navy-900 mt-1">學科簡介與教育目標</h3>
+                        </div>
+                        <span class="text-xs text-slate-500">商業與管理群核心科別</span>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        本科順應全球數位經濟與電子商務蓬勃發展之趨勢，整合「商業管理」、「資訊科技」與「數位行銷」三大領域。課程設計強調理論與實務並重，培養學生具備網站企劃設計、程式開發、會計資訊處理、多媒體影音製作及電子商務營運管理之綜合能力。
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="p-5 rounded-xl bg-blue-50/70 border border-blue-100 space-y-2">
+                            <div class="w-10 h-10 rounded-lg bg-blue-800 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900">資訊技術與程式應用</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">訓練程式設計邏輯、資料庫應用、網頁前端開發與軟體應用檢定，厚植數位轉型基礎。</p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-amber-50/70 border border-amber-100 space-y-2">
+                            <div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900">電子商務與數位行銷</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">結合電商虛擬商城實作、社群行銷企劃、微電影與電子書創作，培養品牌經營實戰力。</p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-emerald-50/70 border border-emerald-100 space-y-2">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-700 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900">商業管理與會計實務</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">奠定經濟學、商業概論與會計專業認證基礎，強化邏輯分析與小論文學術研究能力。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 課程地圖與實習規劃 (分頁切換) -->
+                <section id="curriculum" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Curriculum Roadmap</span>
+                            <h3 class="text-2xl font-black text-navy-900 mt-1">三年一貫課程地圖與檢定規劃</h3>
+                        </div>
+                        <!-- 年級切換按鈕 -->
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                            <button onclick="switchGradeTab(1)" id="tab-grade-1" class="grade-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition">高一基礎紮根</button>
+                            <button onclick="switchGradeTab(2)" id="tab-grade-2" class="grade-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition">高二專業深化</button>
+                            <button onclick="switchGradeTab(3)" id="tab-grade-3" class="grade-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition">高三統測與專題</button>
+                        </div>
+                    </div>
+
+                    <!-- 年級課程內容展示區 -->
+                    <div id="grade-content" class="bg-slate-50 rounded-xl p-6 border border-slate-200/80">
+                        <!-- 由 JS 動態填入 -->
+                    </div>
+                </section>
+
+                <!-- 師資陣容與專業教室 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 師資介紹 -->
+                    <section id="faculty" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-chalkboard-user text-blue-700"></i> 優秀師資團隊
+                            </h3>
+                            <span class="text-xs text-slate-400">豐富競賽與證照指導經驗</span>
+                        </div>
+                        <ul class="space-y-3 text-sm">
+                            <li class="p-3 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-full bg-navy-900 text-white flex items-center justify-center font-bold shrink-0">劉</div>
+                                <div>
+                                    <div class="font-bold text-slate-800">劉興能 老師 <span class="text-xs font-normal text-amber-700 bg-amber-100 px-2 py-0.5 rounded ml-1">技藝競賽指導</span></div>
+                                    <p class="text-xs text-slate-500 mt-1">專長：程式設計、文書處理、商業軟體應用、指導學生榮獲全國金手獎第2名。</p>
+                                </div>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold shrink-0">蕭</div>
+                                <div>
+                                    <div class="font-bold text-slate-800">蕭文貝 老師 <span class="text-xs font-normal text-blue-700 bg-blue-100 px-2 py-0.5 rounded ml-1">會計專業認證</span></div>
+                                    <p class="text-xs text-slate-500 mt-1">專長：會計學、會計資訊系統、輔導學生通過會計專業認證與證照檢定。</p>
+                                </div>
+                            </li>
+                            <li class="p-3 rounded-xl bg-slate-50 flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold shrink-0">電</div>
+                                <div>
+                                    <div class="font-bold text-slate-800">電商科專業教學團隊</div>
+                                    <p class="text-xs text-slate-500 mt-1">涵蓋數位行銷、VR虛擬實境應用、電子書創作、小論文寫作與產學合作指導。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- 專業教室設備 -->
+                    <section id="facilities" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-computer text-amber-600"></i> 專業實習教室與設備
+                            </h3>
+                            <span class="text-xs text-slate-400">現代化數位教學環境</span>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="p-3 rounded-xl border border-slate-200 hover:border-blue-300 transition">
+                                <div class="font-bold text-navy-900 flex justify-between">
+                                    <span>1. 數位化專業電腦教室</span>
+                                    <span class="text-xs text-blue-700 font-medium">檢定考場標準</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">配備高效能工作站、雙螢幕教學廣播系統及各類商業軟體與程式開發環境。</p>
+                            </div>
+                            <div class="p-3 rounded-xl border border-slate-200 hover:border-blue-300 transition">
+                                <div class="font-bold text-navy-900 flex justify-between">
+                                    <span>2. 門市服務與電商實習教室</span>
+                                    <span class="text-xs text-amber-700 font-medium">新興科技導入</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-1">結合 POS 系統、商品攝影棚、VR 虛擬實境設備與電商虛擬商城營運演練。</p>
+                            </div>
+                            <div class="pt-1 flex flex-wrap gap-2">
+                                <button onclick="showToast('已開啟「數位化教室課表」PDF 預覽')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
+                                    <i class="fa-regular fa-calendar-days mr-1"></i> 數位化教室課表
+                                </button>
+                                <button onclick="showToast('已開啟「門市服務教室課表」PDF 預覽')" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
+                                    <i class="fa-regular fa-calendar-days mr-1"></i> 門市服務教室課表
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 學生專題與教學成果展示 -->
+                <section id="resources" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Student Works & Resources</span>
+                        <h3 class="text-2xl font-black text-navy-900 mt-1">教學平台與學生專題作品</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <a href="#" onclick="showToast('正在前往「電商虛擬商城」實作平台...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-blue-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-blue-700 text-xl mb-2"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-blue-800">電商虛擬商城</h4>
+                            <p class="text-xs text-slate-500 mt-1">學生自主企劃、商品上架與金流模擬實務平台。</p>
+                        </a>
+                        <a href="#" onclick="showToast('正在開啟「學生微電影片」專區...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-amber-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-amber-600 text-xl mb-2"><i class="fa-solid fa-film"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-amber-700">學生微電影片</h4>
+                            <p class="text-xs text-slate-500 mt-1">行銷創意發想、腳本撰寫與影音剪輯專題成果。</p>
+                        </a>
+                        <a href="#" onclick="showToast('正在開啟「國中技藝班與合作作品」專區...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-emerald-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-emerald-600 text-xl mb-2"><i class="fa-solid fa-shapes"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-emerald-700">國中端合作作品展</h4>
+                            <p class="text-xs text-slate-500 mt-1">涵蓋草屯國中、中興國中、南崗國中、名間國中交流作品。</p>
+                        </a>
+                        <a href="#" onclick="showToast('正在前往「教師教學平台」...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-indigo-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-indigo-600 text-xl mb-2"><i class="fa-solid fa-book-open-reader"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-indigo-700">教師數位教學平台</h4>
+                            <p class="text-xs text-slate-500 mt-1">線上講義、題庫練習與數位學習資源彙整。</p>
+                        </a>
+                        <a href="#" onclick="showToast('正在開啟「產學攜手與優質化計畫」成果...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-purple-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-purple-600 text-xl mb-2"><i class="fa-solid fa-handshake"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-purple-700">產學攜手與優質化</h4>
+                            <p class="text-xs text-slate-500 mt-1">高職優質化輔助方案、新興科技計畫與企業參訪。</p>
+                        </a>
+                        <a href="#" onclick="showToast('正在開啟「電商科常見問與答 FAQ」...'); return false;" class="group p-4 rounded-xl border border-slate-200 hover:border-rose-600 hover:shadow-md transition bg-slate-50/50">
+                            <div class="text-rose-600 text-xl mb-2"><i class="fa-solid fa-circle-question"></i></div>
+                            <h4 class="font-bold text-slate-800 group-hover:text-rose-700">新生入學問與答</h4>
+                            <p class="text-xs text-slate-500 mt-1">家長與國中生最關心的課程難度、升學進路與證照問題。</p>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- 右側邊欄：行事曆、榮譽精選與訪客統計 (佔 4 欄) -->
+            <aside class="lg:col-span-4 space-y-8">
+                
+                <!-- 2026年12月 互動行事曆卡片 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-navy-900 text-white px-5 py-3.5 flex justify-between items-center">
+                        <h3 class="font-bold text-base flex items-center gap-2">
+                            <i class="fa-regular fa-calendar-check text-amber-400"></i> 十二月 2026 科務行事曆
+                        </h3>
+                        <div class="flex gap-1">
+                            <button onclick="showToast('行事曆已匯出為 PDF 檔案')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-1 rounded transition" title="匯出PDF">PDF</button>
+                            <button onclick="showToast('行事曆已匯出為 Excel 檔案')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-1 rounded transition" title="匯出Excel">XLS</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <!-- 星期標頭 -->
+                        <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-400 pb-2 border-b border-slate-100">
+                            <span class="text-rose-500">日</span>
+                            <span>一</span>
+                            <span>二</span>
+                            <span>三</span>
+                            <span>四</span>
+                            <span>五</span>
+                            <span class="text-blue-600">六</span>
+                        </div>
+
+                        <!-- 日期網格 (2026年12月：12/1為週二，12/8為今日) -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-xs mt-2 font-medium">
+                            <span class="py-2 text-slate-300">29</span>
+                            <span class="py-2 text-slate-300">30</span>
+                            <button onclick="selectCalendarEvent('12/01 - 12/03 商業技藝競賽')" class="py-2 rounded-lg bg-amber-100 text-amber-900 font-bold hover:ring-2 ring-amber-400">1</button>
+                            <button onclick="selectCalendarEvent('12/01 - 12/03 商業技藝競賽')" class="py-2 rounded-lg bg-amber-100 text-amber-900 font-bold hover:ring-2 ring-amber-400">2</button>
+                            <button onclick="selectCalendarEvent('12/01 - 12/03 商業技藝競賽')" class="py-2 rounded-lg bg-amber-100 text-amber-900 font-bold hover:ring-2 ring-amber-400">3</button>
+                            <span class="py-2 text-slate-700">4</span>
+                            <span class="py-2 text-blue-600">5</span>
+
+                            <span class="py-2 text-rose-500">6</span>
+                            <span class="py-2 text-slate-700">7</span>
+                            <button onclick="selectCalendarEvent('12/08 (今日) 第二次期中考週')" class="py-2 rounded-lg bg-navy-900 text-white font-black ring-2 ring-amber-400 shadow-sm" title="今日">8</button>
+                            <button onclick="selectCalendarEvent('12/09 第二次期中考')" class="py-2 rounded-lg bg-blue-100 text-blue-900 font-bold">9</button>
+                            <span class="py-2 text-slate-700">10</span>
+                            <span class="py-2 text-slate-700">11</span>
+                            <span class="py-2 text-blue-600">12</span>
+
+                            <span class="py-2 text-rose-500">13</span>
+                            <span class="py-2 text-slate-700">14</span>
+                            <span class="py-2 text-slate-700">15</span>
+                            <span class="py-2 text-slate-700">16</span>
+                            <button onclick="selectCalendarEvent('12/17 統測第一次模擬考')" class="py-2 rounded-lg bg-purple-100 text-purple-900 font-bold">17</button>
+                            <button onclick="selectCalendarEvent('12/18 統測第一次模擬考')" class="py-2 rounded-lg bg-purple-100 text-purple-900 font-bold">18</button>
+                            <span class="py-2 text-blue-600">19</span>
+
+                            <span class="py-2 text-rose-500">20</span>
+                            <span class="py-2 text-slate-700">21</span>
+                            <span class="py-2 text-slate-700">22</span>
+                            <span class="py-2 text-slate-700">23</span>
+                            <button onclick="selectCalendarEvent('12/24 全校運動會')" class="py-2 rounded-lg bg-emerald-100 text-emerald-900 font-bold">24</button>
+                            <button onclick="selectCalendarEvent('12/25 行憲紀念日 / 全校運動會')" class="py-2 rounded-lg bg-rose-100 text-rose-800 font-bold">25</button>
+                            <span class="py-2 text-blue-600">26</span>
+
+                            <span class="py-2 text-rose-500">27</span>
+                            <span class="py-2 text-slate-700">28</span>
+                            <span class="py-2 text-slate-700">29</span>
+                            <span class="py-2 text-slate-700">30</span>
+                            <span class="py-2 text-slate-700">31</span>
+                            <span class="py-2 text-slate-300">1</span>
+                            <span class="py-2 text-slate-300">2</span>
+                        </div>
+
+                        <!-- 重要日程圖例與提醒 -->
+                        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
+                            <div id="calendar-selected-info" class="text-xs font-semibold text-navy-900 bg-slate-100 px-3 py-2 rounded-lg">
+                                📌 今日焦點：12/08 第二次期中考
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-[11px] text-slate-600">
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-300 inline-block"></i> 商業技藝競賽</span>
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-blue-300 inline-block"></i> 第二次期中考</span>
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-purple-300 inline-block"></i> 統測模擬考</span>
+                                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-300 inline-block"></i> 全校運動會</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 升學與競賽榮譽亮點卡片 -->
+                <div id="honors" class="bg-gradient-to-br from-navy-900 to-blue-900 text-white rounded-2xl shadow-md p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-400"></i> 升學與競賽榮譽榜
+                        </h3>
+                        <span class="text-xs bg-amber-500 text-navy-950 font-bold px-2.5 py-0.5 rounded-full">輝煌戰績</span>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                            <div class="text-amber-400 font-bold text-xs">全國商科技藝競賽</div>
+                            <div class="font-semibold mt-0.5">程式設計 全國第 2 名（金手獎）</div>
+                            <div class="text-xs text-slate-300 mt-0.5">文書處理 全國第 5 名（金手獎）</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                            <div class="text-emerald-400 font-bold text-xs">國立科技大學升學捷報</div>
+                            <div class="font-semibold mt-0.5">繁星錄取 國立臺灣科技大學 企管系</div>
+                            <div class="text-xs text-slate-300 mt-0.5">多位同學錄取北科大、雲科大、中科大等國立名校</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                            <div class="text-blue-300 font-bold text-xs">全國小論文與電子書大賽</div>
+                            <div class="font-semibold mt-0.5">全國小論文比賽 優等 1 篇、甲等 3 篇</div>
+                            <div class="text-xs text-slate-300 mt-0.5">國際華文暨教育盃電子書創作大賽 特優兩組</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 網站瀏覽人數統計卡片 (保留原網站資訊並美化) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                    <h4 class="text-sm font-bold text-navy-900 flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                        <i class="fa-solid fa-chart-simple text-blue-700"></i> 網站瀏覽人次統計
+                    </h4>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center">
+                            <span class="text-slate-500">線上即時</span>
+                            <span class="font-bold text-emerald-600 flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> 1 人
+                            </span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center">
+                            <span class="text-slate-500">今日人數</span>
+                            <span class="font-bold text-slate-800">21 人</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center">
+                            <span class="text-slate-500">本周人數</span>
+                            <span class="font-bold text-slate-800">299 人</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl flex justify-between items-center">
+                            <span class="text-slate-500">本月人數</span>
+                            <span class="font-bold text-slate-800">224 人</span>
+                        </div>
+                    </div>
+                    <div class="bg-navy-950 text-white p-3 rounded-xl flex justify-between items-center text-xs">
+                        <span class="text-slate-300">累積總瀏覽人數</span>
+                        <span class="font-mono font-bold text-amber-400 text-sm tracking-wider">53,959</span>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- 頁尾資訊 (Academic Footer) -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5 text-white font-bold text-lg">
+                        <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+                        國立南投高級中學 電子商務科
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        培育具備商業管理素養、資訊科技應用與數位行銷創意之優秀青年。歡迎各界產學合作與國中端參訪交流。
+                    </p>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <h5 class="text-white font-bold text-sm mb-3">聯絡資訊</h5>
+                    <p><i class="fa-solid fa-location-dot text-amber-400 w-5"></i> 540 南投縣南投市建國路 137 號</p>
+                    <p><i class="fa-solid fa-phone text-amber-400 w-5"></i> 科辦公室電話：049-2231175 分機 612</p>
+                    <p><i class="fa-solid fa-clock text-amber-400 w-5"></i> 服務時間：週一至週五 08:00 - 17:00</p>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <h5 class="text-white font-bold text-sm mb-3">快速社群與校務連結</h5>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" onclick="showToast('連結至南投高中首頁')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">南投高中首頁</a>
+                        <a href="#" onclick="showToast('連結至電商科 FB 粉絲專頁')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">電商科 FB</a>
+                        <a href="#" onclick="showToast('連結至電商科 IG')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">電商科 IG</a>
+                        <a href="#" onclick="showToast('連結至電商科 Threads')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">電商科 Threads</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 國立南投高級中學 電子商務科 National Nantou Senior High School. All Rights Reserved.</p>
+                <a href="#" class="text-slate-400 hover:text-white transition flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up"></i> 回到頂部
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 公告詳情彈窗 (Modal) -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden animate-fade-in">
+            <div class="bg-navy-900 text-white px-6 py-4 flex justify-between items-center">
+                <span id="modal-badge" class="text-xs font-bold bg-amber-500 text-navy-950 px-2.5 py-0.5 rounded">公告詳情</span>
+                <button onclick="closeModal('detail-modal')" class="text-slate-300 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <h4 id="modal-title" class="text-lg font-bold text-navy-900 leading-snug"></h4>
+                <div class="flex flex-wrap gap-4 text-xs text-slate-500 border-b border-slate-100 pb-3">
+                    <span id="modal-date"></span>
+                    <span id="modal-unit"></span>
+                    <span id="modal-views"></span>
+                </div>
+                <p id="modal-body" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 flex justify-end">
+                <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-blue-800 transition">關閉視窗</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 招生宣傳影片預覽彈窗 -->
+    <div id="video-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-800 flex justify-between items-center text-white">
+                <span class="font-bold text-sm flex items-center gap-2"><i class="fa-solid fa-film text-amber-400"></i> 115學年度國立南投高中電子商務科招生宣傳</span>
+                <button onclick="closeModal('video-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-8 text-center space-y-4 bg-gradient-to-b from-slate-900 to-navy-950 text-white">
+                <div class="w-20 h-20 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <h4 class="text-xl font-bold">歡迎加入南投高中電子商務科大家庭！</h4>
+                <p class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                    本影片展示電商科專業電腦教室、VR虛擬實境應用課程、全國商業技藝競賽選手培訓日常，以及豐富多元的社團與產學參訪活動。
+                </p>
+                <div class="pt-2">
+                    <button onclick="closeModal('video-modal')" class="px-6 py-2.5 rounded-xl bg-amber-500 text-navy-950 font-bold text-sm hover:bg-amber-400 transition">返回網站瀏覽</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 教師登入彈窗 -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex justify-between items-center">
+                <h4 class="font-bold text-base">科務行政與教師登入</h4>
+                <button onclick="closeModal('login-modal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">教師/管理員帳號</label>
+                    <input type="text" required placeholder="請輸入校務系統帳號" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">密碼</label>
+                    <input type="password" required placeholder="請輸入密碼" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-800 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-blue-800 text-white font-bold text-sm transition">登入系統</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 訊息提示框 (取代 alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs font-medium flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-info text-amber-400 text-base"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // 1. 完整保留原網站真實公告資料
+        const announcementsData = [
+            {
+                id: 1,
+                date: '2026/04/24',
+                pinned: true,
+                category: '檢定證照',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 217,
+                title: '賀！電商三張芸榛同學通過115年度會計專業認證合格，榮獲「銀色證書」，感謝指導老師蕭文貝老師的用心指導',
+                content: '狂賀本科電商三張芸榛同學參加115年度會計專業認證表現優異，順利通過檢定並榮獲「銀色證書」肯定！感謝蕭文貝老師課餘時間的悉心指導與陪伴練習，全科師生同賀。'
+            },
+            {
+                id: 2,
+                date: '2026/03/17',
+                pinned: true,
+                category: '升學捷報',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 405,
+                title: '升學捷報再傳！南投高中電子商務科繁星與甄選表現亮眼！',
+                content: '115學年度科技校院繁星計畫放榜，南投高中電子商務科展現深厚教學實力！陳佳婕同學錄取國立臺灣科技大學企業管理系，多位同學亦錄取國立優質科技大學，展現適性揚才與專業培育的豐碩成果。'
+            },
+            {
+                id: 3,
+                date: '2026/04/02',
+                pinned: false,
+                category: '榮譽榜',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 258,
+                title: '【榮耀時刻｜投高之光再創高峰】狂賀！本校電商三陳俞愷同學榮獲「115年南投縣優秀青年表揚」肯定',
+                content: '電商三陳俞愷同學在學期間品學兼優，不僅在全國商業類技藝競賽奪得程式設計金手獎第2名，更積極參與校內外服務與專題研究，榮獲「115年南投縣優秀青年表揚」，實至名歸！'
+            },
+            {
+                id: 4,
+                date: '2026/03/21',
+                pinned: false,
+                category: '榮譽榜',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 163,
+                title: '【榮譽榜】恭賀！本校電商科參與全國廣告金句創意競賽榮獲佳作！',
+                content: '本科學生發揮數位行銷與文案企劃所長，參加全國廣告金句創意競賽，從眾多參賽隊伍中脫穎而出榮獲佳作，展現卓越的商業創意思維。'
+            },
+            {
+                id: 5,
+                date: '2025/12/05',
+                pinned: false,
+                category: '榮譽榜',
+                unit: '電子商務科',
+                publisher: '電商科',
+                views: 62,
+                title: '恭喜電商三技競選手勇奪佳績！程式設計陳俞愷榮獲金手獎第2名、文書處理李銘樂榮獲優勝獎',
+                content: '全國高級中等學校商業類學生技藝競賽傳回捷報：\n• 程式設計組｜陳俞愷（南崗國中畢）榮獲金手獎第 2 名（指導老師：劉興能）\n• 文書處理組｜李銘樂（營北國中畢）榮獲優勝獎（指導老師：劉興能）\n感謝指導老師辛勤集訓與選手們的全力以赴！'
+            },
+            {
+                id: 6,
+                date: '2025/11/27',
+                pinned: false,
+                category: '榮譽榜',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 116,
+                title: '南投高中電商科實力爆發！115級電商三學生參加全國高級中等學校小論文寫作比賽榮獲優等1篇、甲等3篇',
+                content: '本科重視學生探究與實作能力，115級電商三同學針對電子商務趨勢、社群行銷與消費行為進行專題研究，於全國小論文寫作比賽榮獲優等 1 篇、甲等 3 篇之佳績。'
+            },
+            {
+                id: 7,
+                date: '2025/05/03',
+                pinned: false,
+                category: '榮譽榜',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 624,
+                title: '賀！本校電商二同學參加《第十五屆國際華文暨教育盃電子書創作大賽》，榮獲特優兩組、優等一組的佳績！',
+                content: '電商二同學結合多媒體設計與數位內容製作課程所學，參加《第十五屆國際華文暨教育盃電子書創作大賽》，一舉奪得「特優兩組、優等一組」的亮眼成績！'
+            },
+            {
+                id: 8,
+                date: '2025/05/01',
+                pinned: false,
+                category: '檢定證照',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 653,
+                title: '賀！南投高中電子商務科 VR 檢定表現亮眼，電商二 13 位同學成功取得 VR 虛擬實境應用檢定證照',
+                content: '本科積極導入新興科技教學，輔導學生操作虛擬實境開發與應用，電商二共有 13 位同學順利考取 VR 虛擬實境應用專業證照。'
+            },
+            {
+                id: 9,
+                date: '2025/03/25',
+                pinned: false,
+                category: '媒體專訪',
+                unit: '電子商務科',
+                publisher: '實習處',
+                views: 344,
+                title: '南投高中電子商務科接受《未來Family》週刊專訪，展現技職教育創新能量',
+                content: '《未來Family》週刊特別蒞校採訪電子商務科，深入報導本科如何透過專案實作、證照輔導與溫暖陪伴，幫助每位學生找到自信與未來方向。'
+            }
+        ];
+
+        // 2. 渲染公告列表函式
+        function renderAnnouncements() {
+            const unitFilter = document.getElementById('filter-unit').value;
+            const catFilter = document.getElementById('filter-category').value;
+            const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = announcementsData.filter(item => {
+                const matchUnit = unitFilter === 'ALL' || item.publisher === unitFilter || item.unit === unitFilter;
+                const matchCat = catFilter === 'ALL' || item.category === catFilter;
+                const matchKeyword = !keyword || 
+                    item.title.toLowerCase().includes(keyword) || 
+                    item.content.toLowerCase().includes(keyword);
+                return matchUnit && matchCat && matchKeyword;
+            });
+
+            const container = document.getElementById('announcement-list');
+            const countLabel = document.getElementById('announcement-count');
+            countLabel.textContent = `共篩選出 ${filtered.length} 筆科務與榮譽公告`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-10 text-center text-slate-400">
+                        <i class="fa-regular fa-folder-open text-3xl mb-2"></i>
+                        <p class="text-sm">找不到符合篩選條件的公告，請嘗試調整關鍵字。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                let badgeColor = 'bg-blue-100 text-blue-800';
+                if (item.category === '榮譽榜') badgeColor = 'bg-amber-100 text-amber-800';
+                if (item.category === '升學捷報') badgeColor = 'bg-emerald-100 text-emerald-800';
+                if (item.category === '媒體專訪') badgeColor = 'bg-purple-100 text-purple-800';
+
+                return `
+                    <article onclick="openAnnouncementDetail(${item.id})" class="p-4 sm:px-6 hover:bg-blue-50/40 transition cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                ${item.pinned ? '<span class="bg-rose-600 text-white font-bold px-2 py-0.5 rounded text-[11px]">置頂</span>' : ''}
+                                <span class="${badgeColor} font-bold px-2.5 py-0.5 rounded">${item.category}</span>
+                                <span class="text-slate-400 font-mono">${item.date}</span>
+                                <span class="text-slate-400">• ${item.publisher}</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-slate-800 group-hover:text-blue-800 transition leading-snug">
+                                ${item.title}
+                            </h4>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 text-xs text-slate-400 shrink-0">
+                            <span title="點閱次數"><i class="fa-regular fa-eye mr-1"></i>${item.views}</span>
+                            <span class="text-blue-700 font-semibold group-hover:translate-x-1 transition-transform">詳情 &rarr;</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 3. 三年課程地圖切換資料
+        const gradeCurriculum = {
+            1: {
+                title: '高一：商業基礎與數位資訊啟蒙',
+                desc: '建立商業與管理群核心概念，熟悉文書處理、基礎會計與數位科技工具操作。',
+                courses: ['商業概論', '會計學 I & II', '數位科技概論', '計算機應用實習', '基礎網頁設計'],
+                certs: '目標證照：電腦軟體應用丙級、會計事務丙級、中英文輸入檢定'
+            },
+            2: {
+                title: '高二：電子商務實務與程式設計深化',
+                desc: '進入電商核心專業領域，學習程式設計邏輯、資料庫應用、多媒體電子書與 VR 新興科技。',
+                courses: ['經濟學', '程式設計實習', '電子商務實務', '多媒體製作與電子書', '門市服務實習'],
+                certs: '目標證照：電腦軟體應用乙級、網頁設計丙級、VR虛擬實境應用證照、會計專業認證'
+            },
+            3: {
+                title: '高三：專題實作與四技二專統測衝刺',
+                desc: '整合三年所學完成電商虛擬商城與小論文專題，並全力衝刺統一入學測驗與繁星甄選。',
+                courses: ['專題實作（電商營運/微電影）', '商業與管理群統測複習', '行銷管理實務', '學習歷程檔案統整'],
+                certs: '升學目標：國立臺灣科技大學、臺北科技大學、雲林科技大學等優質國立科大'
+            }
+        };
+
+        function switchGradeTab(grade) {
+            // 更新按鈕樣式
+            document.querySelectorAll('.grade-tab').forEach(btn => {
+                btn.className = 'grade-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition';
+            });
+            const activeBtn = document.getElementById(`tab-grade-${grade}`);
+            activeBtn.className = 'grade-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm transition';
+
+            // 更新內容
+            const data = gradeCurriculum[grade];
+            document.getElementById('grade-content').innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="text-lg font-bold text-navy-900">${data.title}</h4>
+                        <p class="text-sm text-slate-600 mt-1">${data.desc}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.courses.map(c => `<span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-2xs"><i class="fa-solid fa-book text-blue-700 mr-1.5"></i>${c}</span>`).join('')}
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200/80 rounded-lg px-4 py-2.5 text-xs font-bold text-amber-900">
+                        <i class="fa-solid fa-award text-amber-600 mr-1.5"></i> ${data.certs}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 4. 彈窗與互動控制
+        function openAnnouncementDetail(id) {
+            const item = announcementsData.find(a => a.id === id);
+            if (!item) return;
+            item.views += 1;
+            renderAnnouncements();
+
+            document.getElementById('modal-badge').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i>發佈日期：${item.date}`;
+            document.getElementById('modal-unit').innerHTML = `<i class="fa-solid fa-building mr-1"></i>發佈單位：${item.publisher}`;
+            document.getElementById('modal-views').innerHTML = `<i class="fa-regular fa-eye mr-1"></i>點閱次數：${item.views}`;
+            document.getElementById('modal-body').textContent = item.content;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('login-modal');
+            showToast('登入驗證請求已送出（展示模式）');
+        }
+
+        function selectCalendarEvent(text) {
+            document.getElementById('calendar-selected-info').textContent = `📌 選定日程：${text}`;
+        }
+
+        // 跑馬燈暫停/播放控制
+        let isMarqueePaused = false;
+        document.getElementById('toggle-marquee').addEventListener('click', function() {
+            const track = document.getElementById('marquee-track');
+            isMarqueePaused = !isMarqueePaused;
+            track.style.animationPlayState = isMarqueePaused ? 'paused' : 'running';
+            this.innerHTML = isMarqueePaused 
+                ? '<i class="fa-solid fa-play"></i> 播放' 
+                : '<i class="fa-solid fa-pause"></i> 暫停';
+        });
+
+        // 手機選單切換
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Toast 提示訊息
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // 綁定篩選事件與初始化
+        document.getElementById('filter-unit').addEventListener('change', renderAnnouncements);
+        document.getElementById('filter-category').addEventListener('change', renderAnnouncements);
+        document.getElementById('search-input').addEventListener('input', renderAnnouncements);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAnnouncements();
+            switchGradeTab(1);
+        });
+    </script>
+</body>
+</html>
